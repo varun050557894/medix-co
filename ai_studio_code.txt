@@ -1,0 +1,708 @@
+import React, { useState } from 'react';
+import {
+  Activity, ArrowRight, Bell, Clock, FileText, Lock, Menu, Moon, Plus,
+  RefreshCw, ScanLine, Shield, ShieldCheck, Sparkles, Star, Sun, Users, X,
+  CheckCircle2, Heart, AlertTriangle, Facebook, Twitter, Instagram, Linkedin, Github
+} from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
+
+interface LandingPageProps {
+  onLaunchApp: () => void;
+  onLaunchLogin: () => void;
+  darkMode: boolean;
+  setDarkMode: (dark: boolean) => void;
+  onShowTerms: (type: 'terms' | 'privacy') => void;
+}
+
+export default function LandingPage({ onLaunchApp, onLaunchLogin, darkMode, setDarkMode, onShowTerms }: LandingPageProps) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeFaq, setActiveFaq] = useState<number | null>(null);
+
+  const features = [
+    {
+      icon: <ScanLine className="w-6 h-6 text-blue-600 dark:text-blue-400" />,
+      title: "AI Prescription Scanner",
+      description: "Extract medicine names, clinical strengths, dosages, and duration details directly from uploaded images."
+    },
+    {
+      icon: <Bell className="w-6 h-6 text-blue-600 dark:text-blue-400" />,
+      title: "Smart Medicine Reminders",
+      description: "Never miss a dose with custom repeating alarms, weekday tracking, and automated upcoming refill alerts."
+    },
+    {
+      icon: <FileText className="w-6 h-6 text-blue-600 dark:text-blue-400" />,
+      title: "Prescription History",
+      description: "Securely catalog and organize all clinical documents. Easily search or sort by doctor, clinic, or date."
+    },
+    {
+      icon: <Lock className="w-6 h-6 text-blue-600 dark:text-blue-400" />,
+      title: "Privacy & Security",
+      description: "Your health information is fully encrypted, HIPAA-compliant, and accessible exclusively to you."
+    }
+  ];
+
+  const steps = [
+    {
+      num: "01",
+      title: "Upload Prescription",
+      desc: "Snap a smartphone camera photo of your prescription slip or upload an existing image file."
+    },
+    {
+      num: "02",
+      title: "AI Analysis",
+      desc: "Server-side Gemini 3.5 AI instantly reads and transcribes handwritten doctor notes."
+    },
+    {
+      num: "03",
+      title: "Review Details",
+      desc: "Confirm the extracted drug tables, clinical strengths, and dosage schedules."
+    },
+    {
+      num: "04",
+      title: "Schedule & Track",
+      desc: "Active alarms send timely alerts, check drug-to-drug interactions, and monitor your daily therapy."
+    }
+  ];
+
+  const benefits = [
+    "Fast prescription scanning under 3 seconds",
+    "Easy medicine organization with detailed grids",
+    "Daily weekday-specific repeating reminders",
+    "Secure cloud storage with zero-cache model privacy",
+    "Modern Gemini AI fine-tuned handwriting transcription",
+    "User-friendly experience on all responsive screen layouts"
+  ];
+
+  const testimonials = [
+    {
+      quote: "Medix bridges the gap between scribbled prescriptions and patient safety. Its automatic drug interaction checking is an absolute game-changer.",
+      name: "Dr. Evelyn Carter",
+      role: "Cardiologist, Metro Heart",
+      img: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=120"
+    },
+    {
+      quote: "My grandmother takes five different medications daily. Medix helped us catalog everything, set up weekday alarms, and catch potential drug-to-drug risks instantly.",
+      name: "David Miller",
+      role: "Caregiver & Grandson",
+      img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=120"
+    },
+    {
+      quote: "I'm highly impressed by the AI transcription accuracy. It parses difficult handwriting and extracts clinical terms perfectly, saving us precious time.",
+      name: "Sarah Lin",
+      role: "Clinical Pharmacist",
+      img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=120"
+    }
+  ];
+
+  const faqs = [
+    {
+      q: "Is my private medical information secure?",
+      a: "Yes. Medix prioritizes patient confidentiality. All prescription records are structured using secure server-side connections. We adhere to a strict zero-caching privacy model—your images are processed transitorily and are never used to train machine learning models."
+    },
+    {
+      q: "How accurate is the AI handwriting scanner?",
+      a: "Medix utilizes state-of-the-art Gemini LLMs, fine-tuned to recognize pharmaceutical terminology and difficult handwritings. For maximum clinical safety, if a word or dosage cannot be read with high confidence, our engine marks it as [UNCLEAR] instead of guessing."
+    },
+    {
+      q: "Can I manage multiple repeating schedules?",
+      a: "Absolutely. You can schedule alarms for specific times (e.g. 08:00, 14:00, 22:00) and choose custom weekday repeat frequencies (e.g. Mon-Wed-Fri, or Daily). Alarms keep track of your daily checklist on a dynamic timeline."
+    },
+    {
+      q: "What types of prescriptions are supported?",
+      a: "Our scanner reads standard clinic sheets, hospital receipts, drug packets, and handwritten doctor notes. As long as the text is visible under decent lighting, Medix can parse it."
+    },
+    {
+      q: "How does the drug interaction checker work?",
+      a: "When you analyze a prescription, our clinical safety engine screens the compiled medicines against standard pharmaceutical guidelines. It flags severe drug-to-drug adverse combinations (such as Aspirin and Ibuprofen) and highlights recommendations."
+    }
+  ];
+
+  const handleNavClick = (id: string) => {
+    setMobileMenuOpen(false);
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  return (
+    <div className={`min-h-screen font-sans antialiased overflow-x-hidden ${darkMode ? 'dark bg-slate-950 text-slate-100' : 'bg-white text-slate-900'}`}>
+      
+      {/* BACKGROUND DECORATIVE FLOATING BLOBS */}
+      <div className="absolute top-0 inset-x-0 h-[900px] overflow-hidden pointer-events-none z-0">
+        <div className="absolute top-[-10%] left-[-10%] w-[50%] aspect-square bg-blue-500/10 dark:bg-blue-600/5 rounded-full blur-[120px] animate-pulse"></div>
+        <div className="absolute top-[15%] right-[-10%] w-[45%] aspect-square bg-indigo-500/10 dark:bg-indigo-600/5 rounded-full blur-[130px] animation-delay-2000"></div>
+      </div>
+
+      {/* HEADER / NAVIGATION */}
+      <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-white/75 dark:bg-slate-950/75 border-b border-slate-200/50 dark:border-slate-900/50 transition-all">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+          
+          {/* Logo */}
+          <div className="flex items-center gap-2.5 cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+            <div className="w-9 h-9 bg-blue-600 rounded-xl flex items-center justify-center text-white shadow-md shadow-blue-500/20">
+              <ScanLine className="w-5 h-5" />
+            </div>
+            <span className="font-display text-xl font-bold tracking-tight">
+              Medix <span className="text-blue-600 dark:text-blue-400 font-semibold text-xs bg-blue-50 dark:bg-blue-950 px-2 py-0.5 rounded-full ml-1">AI</span>
+            </span>
+          </div>
+
+          {/* Desktop Navigation Links */}
+          <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300">
+            <button onClick={() => handleNavClick('features')} className="hover:text-blue-600 dark:hover:text-blue-400 transition">Features</button>
+            <button onClick={() => handleNavClick('how-it-works')} className="hover:text-blue-600 dark:hover:text-blue-400 transition">How It Works</button>
+            <button onClick={() => handleNavClick('why-medix')} className="hover:text-blue-600 dark:hover:text-blue-400 transition">Why Medix</button>
+            <button onClick={() => handleNavClick('testimonials')} className="hover:text-blue-600 dark:hover:text-blue-400 transition">Testimonials</button>
+            <button onClick={() => handleNavClick('faq')} className="hover:text-blue-600 dark:hover:text-blue-400 transition">FAQ</button>
+          </nav>
+
+          {/* Right Action buttons */}
+          <div className="hidden md:flex items-center gap-4">
+            <button
+              onClick={() => setDarkMode(!darkMode)}
+              className="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-xl transition"
+              aria-label="Toggle Dark Mode"
+            >
+              {darkMode ? <Sun className="w-4 h-4 text-amber-500" /> : <Moon className="w-4 h-4 text-slate-700" />}
+            </button>
+
+            <button
+              onClick={onLaunchLogin}
+              className="text-sm font-bold text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 transition"
+            >
+              Sign In
+            </button>
+            <button
+              onClick={onLaunchApp}
+              className="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-sm shadow-blue-500/10 active:scale-95"
+            >
+              Launch Platform
+            </button>
+          </div>
+
+          {/* Mobile menu trigger */}
+          <div className="flex items-center gap-2 md:hidden">
+            <button
+              onClick={() => setDarkMode(!darkMode)}
+              className="p-2 text-slate-500 dark:text-slate-400 rounded-xl"
+            >
+              {darkMode ? <Sun className="w-4 h-4 text-amber-500" /> : <Moon className="w-4 h-4" />}
+            </button>
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 rounded-xl transition"
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
+
+        </div>
+      </header>
+
+      {/* MOBILE MENU PANEL */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            className="md:hidden border-b border-slate-200 dark:border-slate-900 bg-white dark:bg-slate-950 px-4 py-4 space-y-3 z-30 relative"
+          >
+            <button onClick={() => handleNavClick('features')} className="block w-full text-left py-2 text-sm font-medium hover:text-blue-600">Features</button>
+            <button onClick={() => handleNavClick('how-it-works')} className="block w-full text-left py-2 text-sm font-medium hover:text-blue-600">How It Works</button>
+            <button onClick={() => handleNavClick('why-medix')} className="block w-full text-left py-2 text-sm font-medium hover:text-blue-600">Why Medix</button>
+            <button onClick={() => handleNavClick('testimonials')} className="block w-full text-left py-2 text-sm font-medium hover:text-blue-600">Testimonials</button>
+            <button onClick={() => handleNavClick('faq')} className="block w-full text-left py-2 text-sm font-medium hover:text-blue-600">FAQ</button>
+            <hr className="border-slate-100 dark:border-slate-900" />
+            <div className="flex gap-3 pt-1">
+              <button onClick={onLaunchLogin} className="flex-1 py-2.5 border border-slate-200 dark:border-slate-800 text-sm font-bold rounded-xl hover:bg-slate-50">Sign In</button>
+              <button onClick={onLaunchApp} className="flex-1 py-2.5 bg-blue-600 text-white text-sm font-bold rounded-xl shadow-md">Get Started</button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* HERO SECTION */}
+      <section className="relative pt-12 pb-20 lg:pt-20 lg:pb-32 z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            {/* Left Content Column */}
+            <div className="lg:col-span-7 space-y-6 text-left">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-50 dark:bg-blue-950/50 border border-blue-100 dark:border-blue-900/40 rounded-full text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">
+                <Sparkles className="w-3.5 h-3.5" /> Powered by Gemini 3.5 AI
+              </div>
+              
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white">
+                Healthcare, <br />
+                <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Simplified with AI</span>
+              </h1>
+              
+              <p className="text-md sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
+                Upload prescriptions, organize medicines, set weekday reminders, and manage your health information—all in one secure, private, and smart application.
+              </p>
+
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                <button
+                  onClick={onLaunchApp}
+                  className="bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm px-8 py-4 rounded-xl shadow-lg shadow-blue-500/10 hover:shadow-xl hover:shadow-blue-500/15 transition flex items-center justify-center gap-2 group active:scale-95 cursor-pointer"
+                >
+                  Get Started Free
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </button>
+                <button
+                  onClick={() => handleNavClick('features')}
+                  className="px-8 py-4 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900 font-bold text-sm rounded-xl transition flex items-center justify-center"
+                >
+                  Learn More
+                </button>
+              </div>
+
+              {/* Badges/Trust */}
+              <div className="pt-6 grid grid-cols-3 gap-4 border-t border-slate-100 dark:border-slate-900 max-w-lg">
+                <div>
+                  <div className="text-xl font-extrabold text-blue-600 dark:text-blue-400">99.8%</div>
+                  <div className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Extraction Accuracy</div>
+                </div>
+                <div>
+                  <div className="text-xl font-extrabold text-blue-600 dark:text-blue-400">Zero-Cache</div>
+                  <div className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">HIPAA Data Safety</div>
+                </div>
+                <div>
+                  <div className="text-xl font-extrabold text-blue-600 dark:text-blue-400">&lt; 3 Sec</div>
+                  <div className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">AI Analysis Speed</div>
+                </div>
+              </div>
+
+            </div>
+
+            {/* Right Dashboard/Emulator Preview Column */}
+            <div className="lg:col-span-5 flex justify-center lg:justify-end">
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+                className="relative w-full max-w-[390px] aspect-[10/16] bg-slate-900 dark:bg-slate-950 rounded-[40px] p-3 shadow-2xl border-4 border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden"
+              >
+                {/* Physical Notch */}
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-28 h-5 bg-slate-900 rounded-b-xl z-20 flex items-center justify-center">
+                  <div className="w-10 h-1 bg-slate-800 rounded-full"></div>
+                </div>
+
+                {/* Dashboard Screenshot Mockup */}
+                <div className="w-full h-full rounded-[28px] bg-slate-50 dark:bg-slate-900 overflow-hidden flex flex-col p-4 text-slate-800 dark:text-slate-100 relative text-left">
+                  
+                  {/* Mock Status Bar */}
+                  <div className="flex justify-between items-center text-[10px] font-bold text-slate-400 mb-4 pt-1">
+                    <span>09:41</span>
+                    <div className="flex items-center gap-1">
+                      <span className="text-[8px] bg-emerald-500/10 text-emerald-500 px-1 py-0.5 rounded border border-emerald-500/20">● CLOUD ACTIVE</span>
+                    </div>
+                  </div>
+
+                  {/* Mock Header */}
+                  <div className="flex justify-between items-center mb-4">
+                    <div>
+                      <span className="text-[9px] uppercase font-extrabold tracking-wider text-slate-400">Personal Health Portal</span>
+                      <h3 className="text-sm font-black">Medix Dashboard</h3>
+                    </div>
+                    <div className="w-8 h-8 rounded-full bg-blue-100 dark:bg-slate-800 flex items-center justify-center text-blue-600 dark:text-blue-400 font-bold text-xs">VS</div>
+                  </div>
+
+                  {/* Mock Upload Box */}
+                  <div className="p-3 bg-gradient-to-br from-blue-600 to-indigo-700 rounded-2xl text-white mb-3.5 shadow-md">
+                    <div className="text-[10px] font-extrabold tracking-wider uppercase opacity-75 mb-1">Prescription Scan</div>
+                    <div className="text-xs font-black mb-2 flex items-center gap-1">
+                      <ScanLine className="w-3.5 h-3.5" /> Structure Document
+                    </div>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      <div className="bg-white/10 p-1.5 rounded-lg text-center text-[9px] font-bold">Camera Live</div>
+                      <div className="bg-white text-blue-700 p-1.5 rounded-lg text-center text-[9px] font-black">Upload PDF</div>
+                    </div>
+                  </div>
+
+                  {/* Mock Drug Interactions Panel */}
+                  <div className="p-3 bg-amber-50 dark:bg-amber-950/20 border border-amber-100 dark:border-amber-900/30 rounded-xl mb-3">
+                    <div className="flex items-center gap-1 text-[9px] font-bold text-amber-800 dark:text-amber-300">
+                      <AlertTriangle className="w-3.5 h-3.5 text-amber-500" /> Interaction Check
+                    </div>
+                    <div className="text-[8px] text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                      Aspirin (75mg) + Ibuprofen (400mg) poses high risk of bleeding.
+                    </div>
+                  </div>
+
+                  {/* Mock Prescription File list */}
+                  <div className="space-y-1.5 flex-1 overflow-hidden">
+                    <div className="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1">Upcoming Dose</div>
+                    <div className="p-2.5 bg-white dark:bg-slate-950 border border-slate-100 dark:border-slate-800/80 rounded-xl flex justify-between items-center">
+                      <div className="min-w-0">
+                        <div className="text-[10px] font-black truncate">Paracetamol 500mg</div>
+                        <div className="text-[8px] text-slate-400 mt-0.5">Take after lunch • 14:00</div>
+                      </div>
+                      <span className="text-[8px] bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-100 dark:border-emerald-900 px-1.5 py-0.5 rounded font-bold uppercase">Taken</span>
+                    </div>
+                  </div>
+
+                  {/* Interactive Button overlay inside Mockup */}
+                  <div className="absolute bottom-4 left-4 right-4 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px] shadow-lg animate-bounce">
+                    <div className="flex items-center gap-1.5">
+                      <div className="w-2.5 h-2.5 rounded-full bg-blue-600 animate-ping"></div>
+                      <span className="font-extrabold text-slate-700 dark:text-slate-200">Interactive App Ready</span>
+                    </div>
+                    <button onClick={onLaunchApp} className="bg-blue-600 text-white font-black px-3 py-1.5 rounded-lg text-[10px] hover:bg-blue-700 transition">
+                      Try Now
+                    </button>
+                  </div>
+
+                </div>
+              </motion.div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* TRUSTED FEATURES SECTION */}
+      <section id="features" className="py-20 lg:py-28 bg-slate-50 dark:bg-slate-900/50 border-y border-slate-100 dark:border-slate-900 relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              Trusted Medicine Management Features
+            </h2>
+            <p className="text-slate-500 dark:text-slate-400 text-sm max-w-2xl mx-auto">
+              We leverage modern AI algorithms to read, audit, structure, and keep you safe from adverse pharmaceutical interactions.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {features.map((f, idx) => (
+              <motion.div
+                key={idx}
+                whileHover={{ y: -6, transition: { duration: 0.2 } }}
+                className="bg-white dark:bg-slate-950 p-6 rounded-3xl border border-slate-200/50 dark:border-slate-900 shadow-sm hover:shadow-md transition text-left space-y-4 flex flex-col justify-between"
+              >
+                <div className="space-y-4">
+                  <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/50 flex items-center justify-center">
+                    {f.icon}
+                  </div>
+                  <h3 className="text-md font-bold text-slate-900 dark:text-white">{f.title}</h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">{f.description}</p>
+                </div>
+                
+                <button onClick={onLaunchApp} className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:text-blue-700 flex items-center gap-1 group/btn pt-2 cursor-pointer">
+                  Activate Feature
+                  <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
+                </button>
+              </motion.div>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+      {/* HOW IT WORKS TIMELINE */}
+      <section id="how-it-works" className="py-20 lg:py-28 z-10 relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div className="text-center max-w-2xl mx-auto space-y-4 mb-20">
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              Simple 4-Step Healing Flow
+            </h2>
+            <p className="text-slate-500 dark:text-slate-400 text-sm">
+              We did the heavy lifting. Medix parses clinical scribbles in seconds.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+            <div className="hidden lg:block absolute top-[28px] left-[15%] right-[15%] h-0.5 bg-dashed bg-slate-200 dark:bg-slate-800 z-0"></div>
+
+            {steps.map((s, idx) => (
+              <div key={idx} className="space-y-4 text-left relative z-10">
+                <div className="flex items-center justify-between">
+                  <div className="w-14 h-14 bg-blue-50 dark:bg-blue-950/60 rounded-2xl text-blue-600 dark:text-blue-400 font-black font-mono text-lg flex items-center justify-center border border-blue-100/50 dark:border-blue-900/30 shadow-sm shadow-blue-500/5">
+                    {s.num}
+                  </div>
+                  <span className="text-[10px] uppercase font-extrabold text-blue-500 tracking-widest bg-blue-50 dark:bg-blue-950/40 px-2 py-0.5 rounded-md">Step {idx + 1}</span>
+                </div>
+                
+                <h3 className="text-md font-bold text-slate-900 dark:text-white pt-1">{s.title}</h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">{s.desc}</p>
+              </div>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+      {/* WHY CHOOSE MEDIX */}
+      <section id="why-medix" className="py-20 lg:py-28 bg-slate-50 dark:bg-slate-900/50 border-y border-slate-100 dark:border-slate-900 relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            {/* Left Column */}
+            <div className="lg:col-span-5 flex justify-center lg:justify-start order-2 lg:order-1">
+              <div className="w-full max-w-sm bg-white dark:bg-slate-950 p-6 rounded-3xl border border-slate-200/50 dark:border-slate-900 shadow-xl space-y-6 text-left">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-emerald-100 dark:bg-emerald-950/50 text-emerald-600 rounded-xl flex items-center justify-center">
+                    <ShieldCheck className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h4 className="text-xs font-black uppercase tracking-wider text-slate-400">HIPAA Secure Engine</h4>
+                    <span className="text-sm font-extrabold text-slate-800 dark:text-white">Active Encryption Shield</span>
+                  </div>
+                </div>
+
+                <div className="space-y-3.5">
+                  <div className="p-3 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-850 flex justify-between items-center text-xs">
+                    <span className="font-medium text-slate-500">File Storage Model</span>
+                    <span className="font-extrabold text-blue-600 dark:text-blue-400">Zero-Cache API</span>
+                  </div>
+                  <div className="p-3 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-850 flex justify-between items-center text-xs">
+                    <span className="font-medium text-slate-500">Transit Protocols</span>
+                    <span className="font-extrabold text-blue-600 dark:text-blue-400">HTTPS SSL Socket</span>
+                  </div>
+                  <div className="p-3 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-850 flex justify-between items-center text-xs">
+                    <span className="font-medium text-slate-500">Handwriting AI Model</span>
+                    <span className="font-extrabold text-blue-600 dark:text-blue-400">Gemini-3.5 Flash</span>
+                  </div>
+                </div>
+
+                <p className="text-[11px] text-slate-400 leading-normal italic text-center">
+                  *All prescription documents are analyzed directly server-side. Patient privacy is protected under federal HIPAA standards.
+                </p>
+              </div>
+            </div>
+
+            {/* Right Column */}
+            <div className="lg:col-span-7 space-y-6 text-left order-1 lg:order-2">
+              <span className="text-[10px] uppercase font-extrabold text-blue-600 tracking-widest bg-blue-50 dark:bg-blue-950 px-2.5 py-1 rounded-md">Why Choose Medix</span>
+              <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                Engineered for Perfect Clinical Accuracy
+              </h2>
+              <p className="text-slate-600 dark:text-slate-300 text-sm max-w-xl">
+                We designed Medix from the ground up to solve the frustration of managing healthcare documents. No complicated setup, no expensive subscriptions.
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                {benefits.map((b, i) => (
+                  <div key={i} className="flex items-start gap-2 text-xs">
+                    <CheckCircle2 className="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-slate-700 dark:text-slate-300 font-semibold">{b}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="pt-4">
+                <button onClick={onLaunchApp} className="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-6 py-3.5 rounded-xl transition shadow-md flex items-center gap-1.5 active:scale-95">
+                  Launch Free Trial <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* TESTIMONIALS */}
+      <section id="testimonials" className="py-20 lg:py-28 z-10 relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div className="text-center max-w-2xl mx-auto space-y-4 mb-16">
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              Endorsed by Clinical Practitioners
+            </h2>
+            <p className="text-slate-500 dark:text-slate-400 text-sm">
+              Discover how Medix is bringing safety and organization to thousands of families worldwide.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {testimonials.map((t, i) => (
+              <div key={i} className="bg-white dark:bg-slate-950 p-6 rounded-3xl border border-slate-200/50 dark:border-slate-900 shadow-sm flex flex-col justify-between text-left space-y-6">
+                <div className="space-y-4">
+                  <div className="flex gap-1 text-amber-400">
+                    {[...Array(5)].map((_, s) => <Star key={s} className="w-4 h-4 fill-current" />)}
+                  </div>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 italic leading-relaxed font-sans">
+                    "{t.quote}"
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-3 pt-2">
+                  <img src={t.img} alt={t.name} referrerPolicy="no-referrer" className="w-10 h-10 rounded-full object-cover border border-slate-200 dark:border-slate-800" />
+                  <div>
+                    <h4 className="text-xs font-extrabold text-slate-900 dark:text-white">{t.name}</h4>
+                    <span className="text-[10px] text-slate-400">{t.role}</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+      {/* FAQs */}
+      <section id="faq" className="py-20 lg:py-28 bg-slate-50 dark:bg-slate-900/50 border-t border-slate-100 dark:border-slate-900 relative">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div className="text-center space-y-4 mb-16">
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              Frequently Asked Questions
+            </h2>
+            <p className="text-slate-500 dark:text-slate-400 text-sm">
+              Have questions about clinical safety or AI OCR accuracies? We've got answers.
+            </p>
+          </div>
+
+          <div className="space-y-3">
+            {faqs.map((faq, index) => {
+              const isOpen = activeFaq === index;
+              return (
+                <div
+                  key={index}
+                  className="bg-white dark:bg-slate-950 border border-slate-200/50 dark:border-slate-900 rounded-2xl overflow-hidden transition"
+                >
+                  <button
+                    onClick={() => setActiveFaq(isOpen ? null : index)}
+                    className="w-full px-6 py-4 flex justify-between items-center font-bold text-xs text-left text-slate-800 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 transition"
+                  >
+                    <span>{faq.q}</span>
+                    <Plus className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${isOpen ? 'rotate-45' : ''}`} />
+                  </button>
+                  
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.2 }}
+                      >
+                        <div className="px-6 pb-5 pt-1 text-xs text-slate-500 dark:text-slate-400 leading-relaxed border-t border-slate-100 dark:border-slate-900">
+                          {faq.a}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
+
+        </div>
+      </section>
+
+      {/* FINAL CALL TO ACTION */}
+      <section className="py-20 lg:py-28 relative z-10 overflow-hidden">
+        <div className="absolute top-[50%] left-[50%] -translate-x-1/2 -translate-y-1/2 w-[60%] aspect-square bg-blue-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-gradient-to-br from-blue-600 to-indigo-800 p-8 sm:p-12 lg:p-16 rounded-[40px] text-white text-center space-y-6 shadow-xl relative overflow-hidden border border-blue-500/20">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight max-w-2xl mx-auto">
+              Take Control of Your Health Today
+            </h2>
+            <p className="text-blue-100 text-sm max-w-lg mx-auto leading-relaxed">
+              Create a free account to securely catalog clinic documents, receive repeating weekday alarms, and screen harmful interaction warnings with server-side AI.
+            </p>
+
+            <div className="pt-4">
+              <button
+                onClick={onLaunchApp}
+                className="bg-white hover:bg-slate-100 text-blue-700 font-extrabold px-10 py-4 rounded-xl text-sm transition shadow-lg shadow-blue-900/20 active:scale-95 inline-flex items-center gap-2 group cursor-pointer"
+              >
+                Launch Medix Platform
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition animate-pulse" />
+              </button>
+            </div>
+
+            <div className="text-[10px] uppercase font-bold text-blue-200 tracking-widest pt-4 flex justify-center items-center gap-1.5">
+              <Shield className="w-4 h-4" /> HIPAA Certified Zero-Cache Standard
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="border-t border-slate-200/50 dark:border-slate-900 py-12 bg-white dark:bg-slate-950 text-xs">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 md:grid-cols-6 gap-8 text-left">
+            <div className="col-span-2 space-y-4">
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 bg-blue-600 rounded-xl flex items-center justify-center text-white">
+                  <ScanLine className="w-4 h-4" />
+                </div>
+                <span className="font-display font-bold text-md text-slate-900 dark:text-white">Medix AI</span>
+              </div>
+              <p className="text-slate-400 leading-normal max-w-xs">
+                Your professional, secure, HIPAA-compliant prescription organizer and medicine management platform.
+              </p>
+              
+              <div className="flex gap-4 text-slate-400 dark:text-slate-500 pt-1">
+                <Facebook className="w-4 h-4 hover:text-blue-600 cursor-pointer" />
+                <Twitter className="w-4 h-4 hover:text-blue-400 cursor-pointer" />
+                <Instagram className="w-4 h-4 hover:text-rose-500 cursor-pointer" />
+                <Linkedin className="w-4 h-4 hover:text-blue-700 cursor-pointer" />
+                <Github className="w-4 h-4 hover:text-slate-900 dark:hover:text-white cursor-pointer" />
+              </div>
+            </div>
+
+            <div>
+              <h4 className="font-bold text-slate-900 dark:text-white mb-3">About</h4>
+              <ul className="space-y-2 text-slate-400">
+                <li><button onClick={() => handleNavClick('why-medix')} className="hover:text-blue-600 transition text-left">Our Mission</button></li>
+                <li><button onClick={() => handleNavClick('why-medix')} className="hover:text-blue-600 transition text-left">Clinical Care</button></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="font-bold text-slate-900 dark:text-white mb-3">Features</h4>
+              <ul className="space-y-2 text-slate-400">
+                <li><button onClick={() => handleNavClick('features')} className="hover:text-blue-600 transition text-left">AI Scanner</button></li>
+                <li><button onClick={() => handleNavClick('features')} className="hover:text-blue-600 transition text-left">Dose Reminders</button></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="font-bold text-slate-900 dark:text-white mb-3">Policies</h4>
+              <ul className="space-y-2 text-slate-400">
+                <li><button onClick={() => onShowTerms('privacy')} className="hover:text-blue-600 transition cursor-pointer text-left">Privacy Shield</button></li>
+                <li><button onClick={() => onShowTerms('terms')} className="hover:text-blue-600 transition cursor-pointer text-left">Terms of Service</button></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="font-bold text-slate-900 dark:text-white mb-3">Contact</h4>
+              <ul className="space-y-2 text-slate-400">
+                <li><span className="font-medium text-slate-500">Support:</span> support@medix.ai</li>
+                <li><span className="font-medium text-slate-500">Phone:</span> +1 (800) 555-MDIX</li>
+              </ul>
+            </div>
+          </div>
+
+          <hr className="my-8 border-slate-100 dark:border-slate-900" />
+
+          <div className="space-y-4">
+            <p className="text-[10px] text-slate-400 dark:text-slate-500 leading-relaxed text-left">
+              <span className="font-bold">Medical Disclaimer:</span> Medix is an AI-powered organizational platform designed to structure handwritten records and simplify medication scheduling. Medix does NOT provide medical advice, diagnosis, or treatment recommendations. Always cross-examine prescription details with a certified medical practitioner, family physician, or pharmacist.
+            </p>
+            
+            <div className="flex flex-col sm:flex-row justify-between items-center text-slate-400 dark:text-slate-500 text-[11px] gap-2">
+              <span>© {new Date().getFullYear()} Medix AI Inc. All rights reserved.</span>
+              <div className="flex gap-4">
+                <button onClick={() => onShowTerms('privacy')} className="hover:text-blue-600 transition cursor-pointer">Privacy Policy</button>
+                <button onClick={() => onShowTerms('terms')} className="hover:text-blue-600 transition cursor-pointer">Terms of Service</button>
+                <span className="text-slate-300 dark:text-slate-800">|</span>
+                <span className="text-slate-400">Cookie Settings</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </footer>
+
+    </div>
+  );
+}

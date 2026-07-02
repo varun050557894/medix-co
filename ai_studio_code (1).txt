@@ -1,0 +1,20 @@
+// Excerpt from /src/App.tsx
+{viewMode === 'landing' ? (
+  <LandingPage
+    onLaunchApp={() => {
+      setViewMode('app');
+    }}
+    onLaunchLogin={() => {
+      setViewMode('app');
+      setAuthMode('login');
+    }}
+    darkMode={darkMode}
+    setDarkMode={setDarkMode}
+    onShowTerms={(type) => setShowTerms(type)}
+  />
+) : (
+  /* FULL-STRETCH BENTO-GRID DASHBOARD LAYOUT FOR DESKTOP */
+  <div className="max-w-[1600px] mx-auto p-4 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+    {/* Full interactive MedScan AI Application dashboard */}
+  </div>
+)}
